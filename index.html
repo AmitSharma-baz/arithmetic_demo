@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number System Quest | Master the Bases</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Number System Quest</h1>
+            <p class="subtitle">Binary, Octal, Hex... Master them all through play.</p>
+        </header>
+
+        <main class="glass-card" id="game-card">
+            <!-- Mode Selection View -->
+            <div id="selection-view">
+                <h2 style="text-align: center; margin-bottom: 1.5rem;">Choose Your Mission</h2>
+                
+                <div class="mode-selector">
+                    <div class="mode-card" onclick="startGame('addition')">
+                        <h3>Addition</h3>
+                        <p>Adventure</p>
+                    </div>
+                    <div class="mode-card" onclick="startGame('subtraction')">
+                        <h3>Subtraction</h3>
+                        <p>Sprint</p>
+                    </div>
+                    <div class="mode-card" onclick="startGame('multiplication')">
+                        <h3>Multiplication</h3>
+                        <p>Marathon</p>
+                    </div>
+                    <div class="mode-card" onclick="startGame('division')">
+                        <h3>Division</h3>
+                        <p>Dash</p>
+                    </div>
+                    <div class="mode-card" onclick="startGame('mix')">
+                        <h3>Mix Master</h3>
+                        <p>Everything!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Arena View -->
+            <div id="game-view" class="question-area" style="display: none;">
+                <div id="progress-container" style="width: 100%; height: 10px; background: rgba(255,255,255,0.1); border-radius: 5px; margin-bottom: 2rem; overflow: hidden;">
+                    <div id="progress-bar" style="width: 0%; height: 100%; background: var(--primary); transition: width 0.3s ease;"></div>
+                </div>
+                
+                <div id="mode-indicator" style="color: var(--primary); font-weight: 600; text-transform: uppercase; font-size: 0.875rem;">Mission: Addition</div>
+                
+                <div id="feedback-text" style="height: 1.5rem; font-weight: 700; margin-top: 1rem;"></div>
+
+                <div class="question-text" id="question-display">
+                    10 + 5 = ?
+                </div>
+
+                <div class="input-group">
+                    <input type="text" id="answer-input" placeholder="Your answer..." autocomplete="off">
+                    
+                    <div class="controls">
+                        <button class="btn btn-primary" id="submit-btn" onclick="checkAnswer()">Submit Answer</button>
+                        <button class="btn btn-outline refresh-btn" onclick="refreshQuestion()">
+                            <span>↻</span> New Numbers
+                        </button>
+                    </div>
+                </div>
+
+                <div class="stats-bar">
+                    <div class="stat-item">
+                        <span class="stat-value" id="score-val">0/100</span>
+                        <span>Progress</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="correct-val">0</span>
+                        <span>Correct</span>
+                    </div>
+                </div>
+
+                <button class="btn btn-outline" style="margin-top: 2rem; width: 100%;" onclick="showSelection()">Exit Mission</button>
+            </div>
+
+            <!-- Results View -->
+            <div id="results-view" class="question-area" style="display: none;">
+                <h2 id="results-title">Mission Complete!</h2>
+                <div style="font-size: 4rem; font-weight: 800; margin: 2rem 0; color: var(--success);" id="final-score">
+                    85/100
+                </div>
+                <p id="results-message" style="margin-bottom: 2rem; color: var(--text-muted);">Amazing job! You're a math superstar.</p>
+                <div style="display: flex; gap: 1rem; flex-direction: column;">
+                    <button class="btn btn-primary" style="width: 100%;" onclick="startGame(state.currentMode)">Try Again</button>
+                    <button class="btn btn-outline" style="width: 100%;" onclick="showSelection()">Back to Menu</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
