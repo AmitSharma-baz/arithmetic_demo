@@ -164,6 +164,9 @@ function checkAnswer() {
     } else {
         setTimeout(generateQuestion, 1000);
     }
+    
+    // Maintain focus even during transition
+    answerInput.focus();
 }
 
 function handleFeedback(isCorrect) {
@@ -181,6 +184,11 @@ function handleFeedback(isCorrect) {
         }
         gameCard.classList.add('shake');
         setTimeout(() => gameCard.classList.remove('shake'), 400);
+        
+        // Allow immediate retry if they haven't finished the 100 questions
+        state.isProcessing = false;
+        answerInput.value = '';
+        answerInput.focus();
     }
 }
 

@@ -154,7 +154,7 @@ h1 {
     margin: 0 auto;
 }
 
-input[type="text"] {
+input[type="number"] {
     background: rgba(0, 0, 0, 0.2);
     border: 2px solid var(--glass-border);
     border-radius: 12px;
@@ -164,9 +164,17 @@ input[type="text"] {
     text-align: center;
     outline: none;
     transition: var(--transition);
+    appearance: textfield; /* Hide arrows in some browsers */
 }
 
-input[type="text"]:focus {
+/* Hide number input arrows (spinners) */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type="number"]:focus {
     border-color: var(--primary);
     box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.2);
 }
