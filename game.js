@@ -53,6 +53,7 @@ function showSelection() {
     selectionView.style.display = 'block';
     gameView.style.display = 'none';
     resultsView.style.display = 'none';
+    document.getElementById('numbers-view').style.display = 'none';
 }
 
 // Question Generation
@@ -179,16 +180,17 @@ function handleFeedback(isCorrect) {
         setTimeout(() => gameCard.classList.remove('success-glow'), 600);
     } else {
         if (feedbackText) {
-            feedbackText.innerText = `Wrong! The answer was ${state.currentAnswer}.`;
+            // Provide a more descriptive feedback for wrong answers
+            const correctEquation = state.currentQuestion.display.replace('?', state.currentAnswer);
+            feedbackText.innerText = `Wrong! ${correctEquation}`;
             feedbackText.style.color = "var(--error)";
         }
         gameCard.classList.add('shake');
         setTimeout(() => gameCard.classList.remove('shake'), 400);
         
-        // Allow immediate retry if they haven't finished the 100 questions
-        state.isProcessing = false;
+        // We don't reset isProcessing here because generateQuestion 
+        // will handle it after the 1-second delay, preventing double submissions.
         answerInput.value = '';
-        answerInput.focus();
     }
 }
 
@@ -221,6 +223,121 @@ function updateStats() {
     if (correctVal) correctVal.innerText = state.correctCount;
     const progress = (displayIndex / state.totalQuestions) * 100;
     if (progressBar) progressBar.style.width = `${progress}%`;
+}
+
+// ── Numbers 1-1000 Explorer ──────────────────────────────────────────────────
+
+const HUNDRED_COLORS = [
+    '#38bdf8','#818cf8','#f472b6','#4ade80',
+    '#fb923c','#facc15','#34d399','#f87171',
+    '#a78bfa','#60a5fa'
+];
+
+const PLACE_LABELS = ['ones','tens','hundreds'];
+
+function placeValueLabel(n) {
+    if (n === 0) return '0 ones';
+    if (n === 1000) return '1 thousand';
+    
+    const ones     = n % 10;
+    const tens     = Math.floor(n / 10) % 10;
+    const hundreds = Math.floor(n / 100);
+    
+    let parts = [];
+    if (hundreds) parts.push(`${hundreds} hundred${hundreds > 1 ? 's' : ''}`);
+    if (tens)     parts.push(`${tens} ten${tens > 1 ? 's' : ''}`);
+    if (ones)     parts.push(`${ones} one${ones > 1 ? 's' : ''}`);
+    
+    if (parts.length === 0) return '0';
+    if (parts.length === 1) return parts[0];
+    if (parts.length === 2) return parts.join(' and ');
+    
+    const last = parts.pop();
+    return parts.join(', ') + ' and ' + last;
+}
+
+function wordFor(n) {
+    const ones  = ['','one','two','three','four','five','six','seven','eight','nine',
+                   'ten','eleven','twelve','thirteen','fourteen','fifteen',
+                   'sixteen','seventeen','eighteen','nineteen'];
+    const tens  = ['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+    if (n === 1000) return 'one thousand';
+    let h = Math.floor(n / 100), rem = n % 100, t = Math.floor(rem / 10), o = rem % 10;
+    let w = '';
+    if (h) w += ones[h] + ' hundred';
+    if (rem) {
+        if (w) w += ' ';
+        if (rem < 20) w += ones[rem];
+        else w += tens[t] + (o ? '-' + ones[o] : '');
+    }
+    return w;
+}
+
+function showNumbers() {
+    selectionView.style.display = 'none';
+    gameView.style.display = 'none';
+    resultsView.style.display = 'none';
+    document.getElementById('numbers-view').style.display = 'block';
+    buildNumberGrid();
+}
+
+function buildNumberGrid() {
+    const nav  = document.getElementById('hundreds-nav');
+    const grid = document.getElementById('number-grid');
+    const tip  = document.getElementById('num-tooltip');
+
+    nav.innerHTML = '';
+    grid.innerHTML = '';
+
+    // Navigation buttons (one per hundred)
+    const sectionLabels = ['1–100','101–200','201–300','301–400','401–500',
+                           '501–600','601–700','701–800','801–900','901–1000'];
+    sectionLabels.forEach((label, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'hundreds-btn';
+        btn.textContent = label;
+        btn.style.background = HUNDRED_COLORS[i];
+        btn.onclick = () => {
+            document.querySelectorAll('.hundreds-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById(`num-section-${i}`).scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+        nav.appendChild(btn);
+    });
+
+    // Build all 1000 cells sequentially: 1, 2, 3 … 1000
+    for (let n = 1; n <= 1000; n++) {
+        const colorIndex = Math.min(Math.floor((n - 1) / 100), 9);
+
+        // Insert a hidden anchor at the start of each new hundred
+        if ((n - 1) % 100 === 0) {
+            const anchor = document.createElement('div');
+            anchor.id = `num-section-${colorIndex}`;
+            anchor.style.cssText = 'grid-column: 1 / -1; height: 0; overflow: hidden;';
+            grid.appendChild(anchor);
+        }
+
+        const cell = document.createElement('div');
+        cell.className = 'num-cell';
+        cell.textContent = n;
+        cell.style.background = HUNDRED_COLORS[colorIndex];
+
+        cell.addEventListener('mouseenter', (e) => {
+            tip.innerHTML = `<strong style="font-size:1.1rem">${n}</strong><br>${wordFor(n)}<br><small>${placeValueLabel(n)}</small>`;
+            tip.style.display = 'block';
+            tip.style.left = e.clientX + 'px';
+            tip.style.top  = e.clientY + 'px';
+        });
+        cell.addEventListener('mousemove', (e) => {
+            tip.style.left = e.clientX + 'px';
+            tip.style.top  = e.clientY + 'px';
+        });
+        cell.addEventListener('mouseleave', () => {
+            tip.style.display = 'none';
+        });
+
+        grid.appendChild(cell);
+    }
 }
 
 // Enter key support
