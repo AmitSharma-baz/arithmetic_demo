@@ -12,6 +12,24 @@
 </head>
 
 <body>
+    <nav class="site-nav">
+        <div class="nav-brand">🔢 Quest</div>
+        <ul class="nav-menu">
+            <li><a href="#" class="nav-item active" data-mode="dashboard" onclick="showSelection();return false;">Dashboard</a></li>
+            <li><a href="#" class="nav-item" data-mode="addition" onclick="startGame('addition');return false;">Addition</a></li>
+            <li><a href="#" class="nav-item" data-mode="subtraction" onclick="startGame('subtraction');return false;">Subtraction</a></li>
+            <li><a href="#" class="nav-item" data-mode="multiplication" onclick="startGame('multiplication');return false;">Multiplication</a></li>
+            <li><a href="#" class="nav-item" data-mode="division" onclick="startGame('division');return false;">Division</a></li>
+            <li><a href="#" class="nav-item" data-mode="mix" onclick="startGame('mix');return false;">Mix</a></li>
+            <li><a href="#" class="nav-item" data-mode="word" onclick="startGame('word');return false;">Word Memory</a></li>
+            <li><a href="#" class="nav-item" data-mode="numbers" onclick="showNumbers();return false;">Numbers</a></li>
+        </ul>
+        <div class="breadcrumb-nav">
+            <a href="#" class="bc-home" onclick="showSelection();return false;">Home</a>
+            <span class="bc-sep" id="bc-sep">›</span>
+            <span class="bc-current" id="bc-current"></span>
+        </div>
+    </nav>
     <div class="container">
         <header>
             <h1>Number System Quest</h1>
@@ -43,6 +61,10 @@
                     <div class="mode-card" onclick="startGame('mix')">
                         <h3>Mix Master</h3>
                         <p>Everything!</p>
+                    </div>
+                    <div class="mode-card" onclick="startGame('word')">
+                        <h3>Word Memory</h3>
+                        <p>Flash & Type</p>
                     </div>
                     <div class="mode-card numbers-explorer-card" onclick="showNumbers()">
                         <h3>🔢 Numbers</h3>
@@ -87,6 +109,10 @@
                         <span>Progress</span>
                     </div>
                     <div class="stat-item">
+                        <span class="stat-value" id="timer-val">0:00</span>
+                        <span>Time</span>
+                    </div>
+                    <div class="stat-item">
                         <span class="stat-value" id="correct-val">0</span>
                         <span>Correct</span>
                     </div>
@@ -129,8 +155,11 @@
                 <div style="font-size: 4rem; font-weight: 800; margin: 2rem 0; color: var(--success);" id="final-score">
                     85/100
                 </div>
-                <p id="results-message" style="margin-bottom: 2rem; color: var(--text-muted);">Amazing job! You're a
+                <p id="results-message" style="margin-bottom: 1rem; color: var(--text-muted);">Amazing job! You're a
                     math superstar.</p>
+                <div style="font-size: 1.25rem; font-weight: 600; margin-bottom: 2rem; color: var(--primary);" id="final-time">
+                    Time: 0:00
+                </div>
                 <div style="display: flex; gap: 1rem; flex-direction: column;">
                     <button class="btn btn-primary" style="width: 100%;" onclick="startGame(state.currentMode)">Try
                         Again</button>
